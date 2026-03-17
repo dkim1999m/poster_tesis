@@ -1,1 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Póster de Tesis - Hospedaje Plaza San Pedro</title>
+  <style>
+    :root{
+      --bg:#eef3f9;
+      --panel:#ffffff;
+      --primary:#0f3d75;
+      --primary-2:#1f5fa8;
+      --accent:#1da1f2;
+      --text:#18212b;
+      --muted:#5f6b7a;
+      --line:#dbe4ef;
+      --ok:#0d8a5f;
+      --shadow:0 18px 45px rgba(11,33,66,.12);
+      --radius:22px;
+      --max:1500px;
+    }
 
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(29,161,242,.10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(15,61,117,.10), transparent 25%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+      padding:28px;
+    }
+
+    .poster{
+      max-width:var(--max);
+      margin:0 auto;
+      background:linear-gradient(180deg, #f9fbfe 0%, #f3f7fc 100%);
+      border:1px solid #d8e3f0;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .topbar{
+      background:linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 55%, #2877c7 100%);
+      color:#fff;
+      padding:34px 42px 28px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .topbar::before,
+    .topbar::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.09);
+      pointer-events:none;
+    }
+
+    .topbar::before{
+      width:220px;
+      height:220px;
+      top:-70px;
+      right:-40px;
+    }
+
+    .topbar::after{
+      width:140px;
+      height:140px;
+      bottom:-50px;
+      left:-30px;
+    }
+
+    .university{
+      font-size:.95rem;
+      font-weight:700;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+      opacity:.95;
+      margin-bottom:10px;
+    }
+
+    .faculty{
+      font-size:.95rem;
+      opacity:.92;
+      margin-bottom:18px;
+    }
+
+    .title{
+      font-size:2rem;
+      line-height:1.2;
+      font-weight:800;
+      max-width:1100px;
+      margin-bottom:16px;
+      text-transform:uppercase;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px 28px;
+      font-size:.98rem;
+      opacity:.98;
+    }
+
+    .meta span{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.14);
+      padding:9px 14px;
+      border-radius:999px;
+      backdrop-filter:blur(4px);
+    }
+
+    .content{
+      padding:30px;
+      display:grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap:22px;
+    }
+
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:0 8px 22px rgba(12,31,63,.06);
+      padding:22px 22px 20px;
+      height:100%;
+    }
+
+    .card h2{
+      color:var(--primary);
+      font-size:1.12rem;
+      margin-bottom:14px;
+      padding-bottom:10px;
+      border-bottom:2px solid #e7eef7;
+      text-transform:uppercase;
+      letter-spacing:.3px;
+    }
+
+    .card p{
+      font-size:.98rem;
+      margin-bottom:10px;
+      text-align:justify;
+    }
+
+    .card ul{
+      padding-left:18px;
+    }
+
+    .card li{
+      margin-bottom:9px;
+      font-size:.98rem;
+    }
+
+    .highlight{
+      background:linear-gradient(135deg, #eff7ff, #f7fbff);
+      border:1px solid #d9eafb;
+    }
+
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .kpi{
+      background:#f5f9ff;
+      border:1px solid #dce9f7;
+      border-radius:18px;
+      padding:16px 14px;
+      text-align:center;
+    }
+
+    .kpi .num{
+      display:block;
+      font-size:1.8rem;
+      font-weight:800;
+      color:var(--primary);
+      line-height:1.1;
+      margin-bottom:5px;
+    }
+
+    .kpi .label{
+      font-size:.9rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .problem-box{
+      margin-top:14px;
+      padding:16px 16px 14px;
+      border-radius:18px;
+      background:#fff8ef;
+      border:1px solid #f1dfbd;
+    }
+
+    .problem-box h3{
+      font-size:1rem;
+      color:#8a5a00;
+      margin-bottom:8px;
+    }
+
+    .pill-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .pill{
+      padding:9px 12px;
+      border-radius:999px;
+      background:#eef5fc;
+      border:1px solid #d6e4f3;
+      font-size:.9rem;
+      font-weight:600;
+      color:#294a6b;
+    }
+
+    .flow{
+      display:grid;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .flow-step{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#f7fbff;
+      border:1px solid #dce9f5;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .step-num{
+      min-width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--primary);
+      color:#fff;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.95rem;
+      margin-top:2px;
+    }
+
+    .flow-step strong{
+      color:#173e70;
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .objective-list li::marker,
+    .impact-list li::marker{
+      color:var(--primary);
+    }
+
+    .ods{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .ods-card{
+      border-radius:18px;
+      padding:16px;
+      color:#fff;
+      min-height:130px;
+    }
+
+    .ods8{ background:linear-gradient(135deg,#7b1847,#a02662); }
+    .ods9{ background:linear-gradient(135deg,#a65b00,#cc7a00); }
+
+    .ods-card h3{
+      font-size:1rem;
+      margin-bottom:8px;
+      line-height:1.3;
+    }
+
+    .ods-card p{
+      font-size:.92rem;
+      color:rgba(255,255,255,.95);
+      margin:0;
+      text-align:left;
+    }
+
+    .footer{
+      padding:22px 30px 30px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .author-box,
+    .closing-box{
+      background:#ffffff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px 22px;
+      box-shadow:0 8px 22px rgba(12,31,63,.06);
+    }
+
+    .author-box h3,
+    .closing-box h3{
+      color:var(--primary);
+      margin-bottom:10px;
+      text-transform:uppercase;
+      font-size:1rem;
+    }
+
+    .author-box p,
+    .closing-box p{
+      margin-bottom:7px;
+      font-size:.97rem;
+    }
+
+    .tag{
+      display:inline-block;
+      margin-top:8px;
+      padding:8px 12px;
+      background:#eef6ff;
+      border:1px solid #d5e6fb;
+      border-radius:999px;
+      color:#234f84;
+      font-size:.9rem;
+      font-weight:700;
+    }
+
+    .poster-note{
+      text-align:center;
+      color:var(--muted);
+      font-size:.9rem;
+      margin-top:18px;
+      padding-bottom:8px;
+    }
+
+    @media (max-width: 1180px){
+      .content{
+        grid-template-columns:1fr 1fr;
+      }
+      .footer{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 780px){
+      body{
+        padding:14px;
+      }
+
+      .topbar{
+        padding:24px 18px 22px;
+      }
+
+      .title{
+        font-size:1.45rem;
+      }
+
+      .content{
+        grid-template-columns:1fr;
+        padding:18px;
+      }
+
+      .footer{
+        padding:0 18px 22px;
+      }
+
+      .kpis{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .ods{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media print{
+      body{
+        background:#fff;
+        padding:0;
+      }
+      .poster{
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+
+    <section class="topbar">
+      <div class="university">Universidad Andina del Cusco</div>
+      <div class="faculty">Facultad de Ingeniería y Arquitectura · Escuela Profesional de Ingeniería de Sistemas</div>
+
+      <h1 class="title">
+        Implementación de una plataforma web de reservas, control de ocupación y generación de reportes para mejorar la eficiencia operativa en el Hospedaje Plaza San Pedro, San Pedro - Canchis - Cusco, 2026
+      </h1>
+
+      <div class="meta">
+        <span><strong>Tesista:</strong> Kim Dae Choquevilca Cuno</span>
+        <span><strong>Línea:</strong> Desarrollo de Software</span>
+        <span><strong>Grado:</strong> Ingeniero de Sistemas</span>
+        <span><strong>Año:</strong> 2026</span>
+      </div>
+    </section>
+
+    <section class="content">
+
+      <article class="card highlight">
+        <h2>Contexto del problema</h2>
+        <p>
+          El Hospedaje Plaza San Pedro desarrolla sus actividades en una sola sede ubicada en el distrito de San Pedro, provincia de Canchis, región Cusco. Actualmente, el proceso de reservas, control de habitaciones y registro de clientes se realiza de forma manual, lo que limita la rapidez operativa y el acceso a información consolidada.
+        </p>
+        <p>
+          La disponibilidad de habitaciones se verifica revisando apuntes en cuaderno, mientras que las consultas y reservas se efectúan principalmente por llamada telefónica, por lo general con un día de anticipación.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <span class="num">15</span>
+            <span class="label">habitaciones</span>
+          </div>
+          <div class="kpi">
+            <span class="num">6</span>
+            <span class="label">con baño privado</span>
+          </div>
+          <div class="kpi">
+            <span class="num">9</span>
+            <span class="label">con baño compartido</span>
+          </div>
+          <div class="kpi">
+            <span class="num">2-3</span>
+            <span class="label">trabajadores</span>
+          </div>
+          <div class="kpi">
+            <span class="num">90-160</span>
+            <span class="label">clientes por mes</span>
+          </div>
+          <div class="kpi">
+            <span class="num">1</span>
+            <span class="label">reserva anticipada/mes</span>
+          </div>
+        </div>
+
+        <div class="problem-box">
+          <h3>Situación actual</h3>
+          <p>
+            No existe una plataforma web centralizada, un calendario digital de disponibilidad, un repositorio estructurado de clientes y reservas, ni reportes administrativos automatizados.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Problema de investigación</h2>
+        <p>
+          ¿De qué manera la implementación de una plataforma web de reservas mejora la eficiencia operativa en el Hospedaje Plaza San Pedro, medida a través de la reducción del tiempo de confirmación de reservas, el mejor control de ocupación de habitaciones, la disminución de errores de registro y la generación más oportuna de reportes administrativos?
+        </p>
+
+        <h2 style="margin-top:18px;">Objetivo general</h2>
+        <p>
+          Implementar una plataforma web de reservas que permita mejorar la eficiencia operativa en la gestión de reservas y el control de ocupación de habitaciones del Hospedaje Plaza San Pedro durante el año 2026.
+        </p>
+
+        <h2 style="margin-top:18px;">Objetivos específicos</h2>
+        <ul class="objective-list">
+          <li>Analizar el proceso actual de reservas, registro de clientes y control de ocupación.</li>
+          <li>Identificar los principales problemas operativos del hospedaje.</li>
+          <li>Definir requerimientos funcionales y no funcionales del sistema.</li>
+          <li>Diseñar la arquitectura y el modelo de datos.</li>
+          <li>Desarrollar la plataforma web con calendario y reportes.</li>
+          <li>Evaluar la eficiencia operativa después de la implementación.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Propuesta de solución</h2>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Registro de clientes</strong>
+              Organización digital de datos para evitar pérdida de información y mejorar el acceso a historiales.
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Gestión de reservas</strong>
+              Control ordenado de solicitudes, confirmaciones y asignación de habitaciones.
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Control de ocupación</strong>
+              Visualización clara del estado de cada habitación para una mejor administración.
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div>
+              <strong>Calendario de disponibilidad</strong>
+              Consulta rápida de ingresos, salidas y disponibilidad en tiempo real.
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num">5</div>
+            <div>
+              <strong>Reportes administrativos</strong>
+              Generación de información operativa básica para apoyar la toma de decisiones.
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px;">Beneficios esperados</h2>
+        <div class="pill-list">
+          <span class="pill">Menor tiempo de confirmación</span>
+          <span class="pill">Mejor control de ocupación</span>
+          <span class="pill">Menos errores de registro</span>
+          <span class="pill">Información centralizada</span>
+          <span class="pill">Atención más ordenada</span>
+          <span class="pill">Mayor eficiencia operativa</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Justificación</h2>
+        <ul class="impact-list">
+          <li><strong>Conveniencia:</strong> responde a una necesidad real del hospedaje al reemplazar un proceso manual y disperso.</li>
+          <li><strong>Relevancia social:</strong> contribuye a mejorar la atención al cliente y favorece la digitalización de pequeñas empresas del sector turismo.</li>
+          <li><strong>Implicancias prácticas:</strong> permite controlar reservas, ocupación y reportes con mayor rapidez y orden.</li>
+          <li><strong>Valor teórico:</strong> aporta evidencia sobre el uso de sistemas de información en pequeños negocios de hospedaje.</li>
+          <li><strong>Utilidad metodológica:</strong> puede servir como referencia para proyectos similares en empresas que aún trabajan manualmente.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Alcance y limitaciones</h2>
+        <p><strong>Alcance:</strong> la plataforma incluirá registro de clientes, gestión de reservas, control de ocupación, visualización de disponibilidad mediante calendario y reportes administrativos básicos.</p>
+        <p><strong>No incluye:</strong> pasarelas de pago, integración con plataformas externas ni automatizaciones avanzadas de marketing.</p>
+        <p><strong>Limitaciones:</strong> disponibilidad limitada de datos históricos formalizados, acceso restringido a usuarios para pruebas en alta demanda, bajo número de reservas anticipadas formales y tiempo acotado de evaluación posterior.</p>
+
+        <h2 style="margin-top:18px;">ODS vinculados</h2>
+        <div class="ods">
+          <div class="ods-card ods8">
+            <h3>ODS 8<br>Trabajo decente y crecimiento económico</h3>
+            <p>Fortalece la gestión operativa de una microempresa de hospedaje mediante digitalización y mejora del servicio.</p>
+          </div>
+          <div class="ods-card ods9">
+            <h3>ODS 9<br>Industria, innovación e infraestructura</h3>
+            <p>Promueve la incorporación de tecnología web para modernizar procesos y apoyar la transformación digital local.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Aporte del proyecto</h2>
+        <p>
+          La investigación plantea una solución tecnológica enfocada en optimizar un proceso operativo real dentro de un hospedaje pequeño, integrando reservas, control de ocupación y reportes en una sola plataforma web.
+        </p>
+        <p>
+          El proyecto se enmarca en el área de Tecnologías de Información y en la línea de Desarrollo de Software, con una aplicación concreta orientada al sector turístico local.
+        </p>
+
+        <h2 style="margin-top:18px;">Resultado esperado</h2>
+        <p>
+          Disponer de una herramienta digital funcional que contribuya a una gestión más rápida, organizada, confiable y basada en información disponible oportunamente.
+        </p>
+
+        <div class="problem-box" style="background:#effaf5;border-color:#cfe9da;">
+          <h3 style="color:var(--ok);">Impacto principal</h3>
+          <p style="margin-bottom:0;">
+            Modernización operativa del hospedaje mediante una plataforma web práctica, adaptable y orientada a la eficiencia.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="footer">
+      <div class="author-box">
+        <h3>Datos académicos</h3>
+        <p><strong>Título del proyecto:</strong> Implementación de una plataforma web de reservas, control de ocupación y generación de reportes para mejorar la eficiencia operativa en el Hospedaje Plaza San Pedro.</p>
+        <p><strong>Autor:</strong> Kim Dae Choquevilca Cuno</p>
+        <p><strong>Escuela profesional:</strong> Ingeniería de Sistemas</p>
+        <p><strong>Universidad:</strong> Universidad Andina del Cusco</p>
+        <span class="tag">Proyecto de Tesis · 2026</span>
+      </div>
+
+      <div class="closing-box">
+        <h3>Conclusión</h3>
+        <p>
+          La implementación de una plataforma web constituye una alternativa viable para mejorar la eficiencia operativa del Hospedaje Plaza San Pedro, al transformar un proceso manual en una gestión digital más ordenada, rápida y controlada.
+        </p>
+      </div>
+    </section>
+
+    <div class="poster-note">
+      Póster académico digital · Diseño adaptable para presentación en GitHub Pages
+    </div>
+
+  </main>
+</body>
+</html>
